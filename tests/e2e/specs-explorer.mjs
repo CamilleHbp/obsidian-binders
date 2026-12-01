@@ -767,3 +767,24 @@ test('a plugin that patches the explorer over Binders’ patch, and takes its ow
 	}
 	same(t, await rows(p), IN_ORDER, 'binder order after turning it back on');
 });
+
+test('folder page opens for its explorer row and the board stays available in a new tab', async (p, h, t) => {
+	const folder = 'The Lighthouse/Part One', page = folder + '/Part One.md';
+	await p.ev(`app.vault.create('${page}', '---\\nfolder-page: true\\n---\\nThe harbour').then(() => 1)`);
+	await rows(p);
+	const pt = await p.at(`.nav-folder-title[data-path="${folder}"] .nav-folder-title-content`);
+	await p.click(pt.x, pt.y); await p.sleep(400);
+	t.eq(await p.ev('app.workspace.getActiveFile()?.path ?? null'), page, 'the folder itself opens its written page');
+	const settings = `app.setting.pluginTabs.find(t => t.id === 'binders')`;
+	const old = await p.ev(`${settings}.getControlValue('openItemsInNewTabs')`);
+	try {
+		await p.ev(`${settings}.setControlValue('openItemsInNewTabs', true).then(() => 1)`);
+		await p.ev(`${pl}.openBinder(app.vault.getFolderByPath('The Lighthouse')).then(() => 1)`); await p.sleep(350);
+		const card = await p.at('.binders-card[data-path="The Lighthouse/Prologue.md"]');
+		await p.dbl(card.x, card.t + 12); await p.sleep(400);
+		t.eq(await p.ev('app.workspace.getActiveFile()?.path ?? null'), 'The Lighthouse/Prologue.md', 'the entry opens');
+		t.ok(await p.ev('app.workspace.getLeavesOfType("binders-view").some(l => l.getViewState().state.folder === "The Lighthouse")'), 'the original board remains open');
+	} finally {
+		await p.ev(`${settings}.setControlValue('openItemsInNewTabs', ${old}).then(() => 1)`);
+	}
+});

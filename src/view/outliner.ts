@@ -661,7 +661,11 @@ class Outliner implements BinderMode {
 					if (i) el.appendText(', ');
 					if (!x.href) { el.appendText(x.text); return; }
 					const a = el.createEl('a', { cls: 'internal-link', text: x.text, attr: { 'data-href': x.href, href: x.href } });
-					a.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); if (plainClick(e)) void openBeside(this.ctx.app, x.href ?? '', source); else void this.ctx.app.workspace.openLinkText(x.href ?? '', source, Keymap.isModEvent(e)); });
+					a.addEventListener('click', (e) => {
+						e.preventDefault(); e.stopPropagation();
+						if (plainClick(e) && !this.ctx.plugin.settings.openItemsInNewTabs) void openBeside(this.ctx.app, x.href ?? '', source);
+						else void this.ctx.app.workspace.openLinkText(x.href ?? '', source, Keymap.isModEvent(e) || (plainClick(e) ? 'tab' : false));
+					});
 				});
 				return true;
 			} : undefined,

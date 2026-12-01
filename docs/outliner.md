@@ -7,6 +7,8 @@ the place to see many scenes at once, compare them by status or word count, and 
 
 The title comes first, with the synopsis under it. The other columns are yours to pick.
 
+In Binders settings, **Open items in new tabs** keeps this view open when you follow a card or row. It also applies to linked properties in the outliner.
+
 ## Columns
 
 | Column | What it shows |

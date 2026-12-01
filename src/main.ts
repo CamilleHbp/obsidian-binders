@@ -124,7 +124,16 @@ export default class BindersPlugin extends Plugin {
 		this.styles = new Styles(this);
 		this.addSettingTab(new BindersSettingTab(this.app, this));
 		// (the last argument: the folder the binder view in front shows, which the explorer marks as it marks the open note)
-		this.explorer = installExplorer(this, this.binders, () => this.settings, (f, newLeaf) => void this.openBinder(f, newLeaf), () => { const v = this.app.workspace.getMostRecentLeaf()?.view; return v instanceof BinderView ? v.folder : null; }, (f) => this.styles.isStylesFolder(f));
+		this.explorer = installExplorer(this, this.binders, () => this.settings, (f, newLeaf) => {
+			const page = this.binders.folderPage(f);
+			if (page) void this.app.workspace.getLeaf(newLeaf).openFile(page, { state: { mode: 'preview' } });
+			else void this.openBinder(f, newLeaf);
+		}, () => {
+			const v = this.app.workspace.getMostRecentLeaf()?.view;
+			if (v instanceof BinderView) return v.folder;
+			if (v instanceof MarkdownView && v.file?.parent && this.binders.isHiddenNote(v.file) && this.binders.folderPage(v.file.parent) === v.file) return v.file.parent;
+			return null;
+		}, (f) => this.styles.isStylesFolder(f));
 		this.styles.start(() => this.explorer?.refresh());
 
 		this.registerView(VIEW_TYPE, (leaf) => new BinderView(leaf, this));

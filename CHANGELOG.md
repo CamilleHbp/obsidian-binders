@@ -13,6 +13,8 @@ All notable changes to Binders. Versions follow [semantic versioning](https://se
 - A manuscript style can leave “by Author” out from under the title, on a title page of its own or on the first page of the text.
 - A manuscript style’s Heading can be “No heading”, and “A story of one chapter” chooses whether a story of one chapter has its heading.
 - Book details has “Notes outside a folder”: under “Folders are chapters, notes are scenes”, the notes beside the folders are the scenes of one chapter (as before) or a chapter each.
+- Open a binder or folder’s written page by setting folder-page to true on its note.
+- Open items in new tabs keeps the corkboard or outliner open when following an entry.
 
 ### Changed
 

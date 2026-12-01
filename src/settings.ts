@@ -61,11 +61,12 @@ export class BindersSettingTab extends PluginSettingTab {
 		// (the settings are read when a button is pressed, not now: Obsidian keeps a list's buttons from the first time
 		// it draws them, which is before the plugin has loaded its settings)
 		const s = this.s;
-		const toggle = (k: Toggle | ParagraphToggle | FocusToggle | 'sidePanes' | 'recordProgress', [name, desc]: readonly [string, string], more: Partial<ToggleRow> = {}): ToggleRow => ({ name, desc, control: { type: 'toggle', key: k }, ...more });
+		const toggle = (k: Toggle | ParagraphToggle | FocusToggle | 'sidePanes' | 'recordProgress' | 'openItemsInNewTabs', [name, desc]: readonly [string, string], more: Partial<ToggleRow> = {}): ToggleRow => ({ name, desc, control: { type: 'toggle', key: k }, ...more });
 		const plural = (n: number, one: string, many: string) => (n === 1 ? `1 ${one}` : `${n} ${many}`);
 		return [
 			{ type: 'group', items: [
 				toggle('openOnClick', TEXT.openOnClick),
+				toggle('openItemsInNewTabs', ['Open items in new tabs', 'Keep the corkboard or outliner open when opening a card, row or linked property.']),
 				toggle('sidePanes', SIDE_TEXT, { aliases: ['inspector', 'contents', 'sidebar'] }),
 				{ name: WORDS_TEXT[0], desc: WORDS_TEXT[1], aliases: ['word count', 'words'], control: { type: 'dropdown', key: WORDS_KEY, options: WORDS_OPTIONS } },
 			] },
@@ -160,6 +161,7 @@ export class BindersSettingTab extends PluginSettingTab {
 		if ((TOGGLES as string[]).includes(key) && typeof value === 'boolean') s[key as Toggle] = value;
 		if ((FOCUS_TOGGLES as string[]).includes(key) && typeof value === 'boolean') s[key as FocusToggle] = value;
 		if ((PARAGRAPH_TOGGLES as string[]).includes(key) && typeof value === 'boolean') s[key as ParagraphToggle] = value;
+		if (key === 'openItemsInNewTabs' && typeof value === 'boolean') s.openItemsInNewTabs = value;
 		if (key === 'sidePanes' && typeof value === 'boolean') s.sidePanes = value;
 		if (key === WORDS_KEY && (value === 'book' || value === 'obsidian')) s.bookWords = value === 'book';
 		if (key === 'recordProgress' && typeof value === 'boolean') s.recordProgress = value;

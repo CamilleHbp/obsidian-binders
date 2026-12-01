@@ -15,6 +15,7 @@ export interface ExplorerSource {
 	orderedChildren(folder: TFolder): TAbstractFile[] | null;
 	/** Is this folder a binder (it holds a binder note)? */
 	isBinderFolder(folder: TFolder): boolean;
+	folderPage(folder: TFolder): TFile | null;
 	/** Is this item inside a binder (below a binder folder)? */
 	inBinder(item: TAbstractFile): boolean;
 	/** Binder notes and folder notes (`Part One/Part One.md`). Only asked about items of folders in a binder. */
@@ -385,7 +386,7 @@ export function installExplorer(plugin: Plugin, source: ExplorerSource, settings
 		// (on a phone the explorer is a drawer that closes when something opens: a tap on a folder inside a binder
 		// only unfolds it, so the notes in it can be reached; the binder itself opens, and its folders from there)
 		// (`unfolding`: asked by `onClickAhead`, which does that unfolding itself)
-		if (!unfolding && Platform.isPhone && !source.isBinderFolder(f)) return null;
+		if (!unfolding && Platform.isPhone && !source.isBinderFolder(f) && !source.folderPage(f)) return null;
 		return source.isBinderFolder(f) || source.inBinder(f) ? { f, title, newLeaf, middle } : null;
 	};
 	/** Opens the view of the folder clicked. Heard after Obsidian's own handler, which has folded or unfolded it. */
@@ -429,7 +430,7 @@ export function installExplorer(plugin: Plugin, source: ExplorerSource, settings
 		const c = clicked(e, true);
 		if (!c) return;
 		// (a phone's tap on a folder inside a binder only unfolds it: see `clicked`)
-		const opens = !Platform.isPhone || source.isBinderFolder(c.f);
+		const opens = !Platform.isPhone || source.isBinderFolder(c.f) || !!source.folderPage(c.f);
 		for (const v of explorerViews(app).views) {
 			const it: (ExplorerItem & { collapsed?: boolean; toggleCollapsed?: (animate: boolean) => unknown }) | undefined = v.fileItems[c.f.path];
 			if (it?.selfEl !== c.title || typeof it.toggleCollapsed !== 'function') continue;

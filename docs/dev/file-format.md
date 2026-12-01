@@ -54,6 +54,8 @@ Anything you like: notes on the book, links, a to-do list.
 
 ## Folder notes
 
+Set `folder-page: true` on a binder note or a folder note to open it in Reading view from the explorer, or when opening that folder’s card or outliner row. The disclosure arrow still folds the explorer tree. **Open binder** in the folder menu opens the board.
+
 A subfolder in a binder can have a **folder note**: the note directly inside it with the folder's name
 (`Part One/Part One.md`). It holds the folder's own `synopsis`, `status`, `label`, `target` and `notes`, and its body is free
 for notes. `export: false` in it leaves the whole folder out of an export, and `export-as` gives the folder a role (see

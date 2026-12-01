@@ -1123,6 +1123,7 @@ export class BinderView extends ItemView {
 	}
 
 	private context(): ModeContext {
+		const destination = (requested?: boolean | PaneType) => requested || ((this.mode === 'corkboard' || this.mode === 'outliner') && this.plugin.settings.openItemsInNewTabs ? 'tab' : false);
 		return {
 			app: this.app, plugin: this.plugin, store: this.store, binder: this.binder, folder: this.folder, owner: this,
 			readOnly: this.readOnly,
@@ -1130,8 +1131,12 @@ export class BinderView extends ItemView {
 			setProps: (f, p) => this.setProps(f, p),
 			setPropsMany: (w) => this.setPropsMany(w),
 			// (what's typed into it here and not saved yet is written first: the note opens with it)
-			openFile: async (f, newLeaf) => { await this.current?.save?.([f]); await this.app.workspace.getLeaf(newLeaf || false).openFile(f); },
-			navigate: (f, newLeaf) => void this.navigate(f, newLeaf),
+			openFile: async (f, newLeaf) => { await this.current?.save?.([f]); await this.app.workspace.getLeaf(destination(newLeaf)).openFile(f); },
+			navigate: (f, newLeaf) => {
+				const page = this.store.folderPage(f), where = destination(newLeaf);
+				if (page) void this.app.workspace.getLeaf(where).openFile(page, { state: { mode: 'preview' } });
+				else void this.navigate(f, where);
+			},
 			words: (f) => this.words.get(f),
 			// typing in the manuscript: the counts follow as you type, before the note is saved
 			onTextChange: (f, t) => { this.words.typed(f, t); this.schedule(); },

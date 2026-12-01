@@ -578,6 +578,12 @@ export class BinderStore extends Events implements ExplorerSource {
 		return f instanceof TFile ? f : null;
 	}
 
+	/** A folder can open its written page directly while its board remains available from the menu. */
+	folderPage(folder: TFolder): TFile | null {
+		const note = this.folderNote(folder);
+		return note && this.app.metadataCache.getFileCache(note)?.frontmatter?.['folder-page'] === true ? note : null;
+	}
+
 	async ensureFolderNote(folder: TFolder): Promise<TFile> {
 		return this.folderNote(folder) ?? await this.app.vault.create(this.folderNotePath(folder), '');
 	}

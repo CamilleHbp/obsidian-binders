@@ -5,6 +5,8 @@ place to see the shape of a part of your book and to move scenes around.
 
 ![The corkboard](images/corkboard.png)
 
+In Binders settings, **Open items in new tabs** keeps this view open when you follow a card or row. It also applies to linked properties in the outliner.
+
 ## What a card shows
 
 - **A note's card:** its title, synopsis, status, label color and word count. A note with a target also shows how

@@ -70,6 +70,7 @@ export interface BindersSettings {
 	/** The inspector's and the contents' tabs are put in the right sidebar whenever a binder view opens
 	    (inspector/place.ts). Off: they are opened by their commands, and closed they stay closed. */
 	sidePanes: boolean;
+	openItemsInNewTabs: boolean;
 	/** Focus mode: the line being written at the end of a scene is held at one height. On to begin with, as dimming is. */
 	focusTypewriter: boolean;
 	/** Focus mode: where the scene is in the binder, and its synopsis, beside the text. */
@@ -100,7 +101,7 @@ export const DEFAULT_SETTINGS: BindersSettings = {
 	titleFrom: 'property', titleProp: 'title', synopsisProp: 'synopsis', statusProp: 'status', labelProp: 'label', targetProp: 'target', storyDateProp: 'story-date', storyOrderProp: 'story-order', notesProp: 'notes',
 	labels: DEFAULT_LABELS, statuses: DEFAULT_STATUSES, outlinerColumns: DEFAULT_COLUMNS, compile: COMPILE_DEFAULTS, compiled: {}, compiledTo: {},
 	exportsFolder: 'Exports', stylesFolder: 'Export styles', authorName: '', contact: '', exportKind: 'manuscript', exportFile: 'docx', exportPaper: 'letter', exportStyle: '', exportMatter: false, exportOutside: true, exportSnapshots: true,
-	tabParagraphs: true, indentParagraphs: false, sidePanes: true,
+	tabParagraphs: true, indentParagraphs: false, sidePanes: true, openItemsInNewTabs: false,
 	focusTypewriter: true, focusPlace: false, focusNumbers: false, focusDim: true, focusDark: true, focusNeighbours: false, focusGoal: 0, focusFullscreen: false,
 	bookWords: true, recordProgress: true,
 };
@@ -187,6 +188,7 @@ export function readSettings(data: unknown): BindersSettings {
 	if (typeof c.separator === 'string') s.compile.separator = c.separator;
 	for (const k of FOCUS_TOGGLES) if (typeof d[k] === 'boolean') s[k] = d[k];
 	for (const k of PARAGRAPH_TOGGLES) if (typeof d[k] === 'boolean') s[k] = d[k];
+	if (typeof d.openItemsInNewTabs === 'boolean') s.openItemsInNewTabs = d.openItemsInNewTabs;
 	if (typeof d.sidePanes === 'boolean') s.sidePanes = d.sidePanes;
 	if (typeof d.bookWords === 'boolean') s.bookWords = d.bookWords;
 	if (typeof d.recordProgress === 'boolean') s.recordProgress = d.recordProgress;
